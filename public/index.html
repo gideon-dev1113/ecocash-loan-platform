@@ -80,13 +80,63 @@ footer{background:#073c29;color:white;text-align:center;padding:25px;font-size:1
 <p>✓ Mobile-friendly design</p>
 </section>
 
+
 <section class="card" id="application">
-<h2>Loan Application</h2>
-<p class="info">The application portal is under development. No personal or financial information is collected on this demonstration page.</p>
-<p class="info">Applications will only be accepted through a secure, verified process with clear lender identity, eligibility requirements and loan terms.</p>
+  <h2>Loan Application</h2>
+
+  <p class="info">Step 1 of 3 — Loan Details</p>
+
+  <form id="loanForm"
+    onsubmit="event.preventDefault(); document.getElementById('formNotice').hidden=false;">
+
+    <label>Loan Type</label>
+    <select id="loanType" required>
+      <option value="">Select loan type</option>
+      <option value="Personal Loan">Personal Loan</option>
+      <option value="Business Loan">Business Loan</option>
+      <option value="Emergency Loan">Emergency Loan</option>
+    </select>
+
+    <label>Loan Amount (USD)</label>
+    <input type="number" id="loanAmount"
+      min="100" max="5000" step="50"
+      placeholder="Enter amount" required>
+
+    <label>Loan Term</label>
+    <select id="loanTerm" required>
+      <option value="">Select repayment period</option>
+      <option value="6">6 Months</option>
+      <option value="12">12 Months</option>
+      <option value="18">18 Months</option>
+      <option value="24">24 Months</option>
+      <option value="36">36 Months</option>
+      <option value="48">48 Months</option>
+      <option value="60">60 Months</option>
+    </select>
+
+    <label>Purpose of Loan</label>
+    <select id="loanPurpose" required>
+      <option value="">Select loan purpose</option>
+      <option value="Business">Business</option>
+      <option value="Education">Education</option>
+      <option value="Medical">Medical</option>
+      <option value="Personal expenses">Personal expenses</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <button type="submit" class="btn">
+      NEXT STEP
+    </button>
+
+    <p id="formNotice" class="info" hidden>
+      Demonstration form only. No application has been submitted
+      or loan approved. Secure application processing is not yet connected.
+    </p>
+  </form>
 </section>
 
-</main>
+
+
 
 <footer>
 <b>ECOCASH LOAN PLATFORM</b>
