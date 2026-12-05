@@ -1,4 +1,4 @@
-
+5
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -147,10 +147,10 @@ footer{background:#073c29;color:white;text-align:center;padding:25px;font-size:1
 </footer>
 
 <script>
-const amount=document.getElementById("amount");
-const term=document.getElementById("term");
+const amount = document.getElementById("amount");
+const term = document.getElementById("term");
 
-function calculate(){
+function calculate() {
     const principal = Number(amount.value);
     const months = Number(term.value);
     const annualRate = 0.05;
@@ -165,20 +165,12 @@ function calculate(){
     document.getElementById("monthly").textContent =
         "$" + monthlyPayment.toFixed(2);
 }
-const principal=Number(amount.value);
-const months=Number(term.value);
 
-document.getElementById("amountDisplay").textContent=
-"$"+principal.toLocaleString("en-US");
-
-document.getElementById("monthly").textContent=
-"$"+(principal/months).toFixed(2);
-}
-
-amount.addEventListener("input",calculate);
-term.addEventListener("change",calculate);
+amount.addEventListener("input", calculate);
+term.addEventListener("change", calculate);
 calculate();
 </script>
+
 
 </body>
 </html>
