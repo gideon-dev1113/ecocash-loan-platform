@@ -1,1 +1,167 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Independent Loan Application</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f7f5;
+      color: #17352d;
+    }
+    header {
+      background: #087c50;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+    header h2 { margin: 0; }
+    .notice {
+      background: #fff3cd;
+      padding: 12px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .container {
+      max-width: 480px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 3px 15px #00000012;
+    }
+    h1 { font-size: 25px; }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 9px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input[type=range] { padding: 0; }
+    .amount {
+      font-size: 30px;
+      font-weight: bold;
+      color: #087c50;
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 8px;
+      background: #087c50;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+    }
+    .estimate {
+      background: #e8f5ed;
+      padding: 15px;
+      border-radius: 9px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Independent Loan Services</h2>
+  <p>Simple and transparent loan applications</p>
+</header>
+
+<div class="notice">
+  Independent lending service. Not affiliated with
+  or endorsed by EcoCash or its operators.
+</div>
+
+<div class="container">
+  <div class="card">
+    <h1>Loan Calculator</h1>
+    <p>Estimate your monthly loan repayment.</p>
+
+    <label>Loan Amount (USD)</label>
+    <div class="amount" id="amount">$500</div>
+    <input type="range" id="loan"
+      min="100" max="5000" step="50" value="500">
+
+    <label>Loan Term</label>
+    <select id="term">
+      <option value="6">6 months</option>
+      <option value="12">12 months</option>
+      <option value="24">24 months</option>
+      <option value="36">36 months</option>
+      <option value="48">48 months</option>
+      <option value="60">60 months</option>
+    </select>
+
+    <div class="estimate">
+      <p>Illustrative monthly repayment</p>
+      <h2 id="monthly">$45.85</h2>
+      <small>Illustrative APR: 18%. Actual terms
+      depend on lender approval.</small>
+    </div>
+
+    <button onclick="applyNow()">Apply Now</button>
+  </div>
+</div>
+
+<footer>
+  Independent loan operator. No upfront security
+  deposit is charged by this demonstration page.
+  Loan approval is not guaranteed.
+</footer>
+
+<script>
+  const loan = document.getElementById("loan");
+  const term = document.getElementById("term");
+
+  function calculate() {
+    const principal = Number(loan.value);
+    const months = Number(term.value);
+    const rate = 0.18 / 12;
+
+    const payment = principal * rate /
+      (1 - Math.pow(1 + rate, -months));
+
+    document.getElementById("amount").textContent =
+      "$" + principal.toLocaleString("en-US");
+
+    document.getElementById("monthly").textContent =
+      "$" + payment.toFixed(2);
+  }
+
+  loan.addEventListener("input", calculate);
+  term.addEventListener("change", calculate);
+
+  function applyNow() {
+    alert("Application system is being configured. No application has been submitted.");
+  }
+
+  calculate();
+</script>
+
+</body>
+</html>
