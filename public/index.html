@@ -1,166 +1,119 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Independent Loan Application</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f7f5;
-      color: #17352d;
-    }
-    header {
-      background: #087c50;
-      color: white;
-      padding: 22px;
-      text-align: center;
-    }
-    header h2 { margin: 0; }
-    .notice {
-      background: #fff3cd;
-      padding: 12px;
-      font-size: 13px;
-      text-align: center;
-    }
-    .container {
-      max-width: 480px;
-      margin: 25px auto;
-      padding: 20px;
-    }
-    .card {
-      background: white;
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 3px 15px #00000012;
-    }
-    h1 { font-size: 25px; }
-    label {
-      display: block;
-      margin-top: 20px;
-      font-weight: bold;
-    }
-    input, select {
-      width: 100%;
-      padding: 13px;
-      margin-top: 9px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-    input[type=range] { padding: 0; }
-    .amount {
-      font-size: 30px;
-      font-weight: bold;
-      color: #087c50;
-      text-align: center;
-    }
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 25px;
-      border: none;
-      border-radius: 8px;
-      background: #087c50;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-    }
-    .estimate {
-      background: #e8f5ed;
-      padding: 15px;
-      border-radius: 9px;
-      margin-top: 20px;
-      text-align: center;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      font-size: 12px;
-      color: #666;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECOCASH Loan Platform</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#193126}
+header{background:#075b38;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:bold}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{background:linear-gradient(135deg,#075b38,#13a064);color:white;text-align:center;padding:55px 18px}
+.hero h1{font-size:30px;margin:0 0 15px}
+.hero p{line-height:1.6}
+.container{max-width:650px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 4px 18px #0001;margin-bottom:20px}
+h2{color:#075b38}
+.amount{text-align:center;font-size:35px;font-weight:bold;color:#087b49;margin:20px}
+input,select{width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;margin:10px 0 20px;font-size:16px}
+input[type=range]{accent-color:#087b49}
+.result{background:#eaf7ef;padding:18px;text-align:center;border-radius:10px}
+.result strong{font-size:28px;color:#075b38}
+.btn{display:block;background:#087b49;color:white;padding:16px;border-radius:8px;text-align:center;text-decoration:none;font-weight:bold;margin-top:20px}
+.info{font-size:14px;line-height:1.7;color:#53645a}
+footer{background:#073c29;color:white;text-align:center;padding:25px;font-size:13px;line-height:1.8}
+</style>
 </head>
 <body>
 
 <header>
-  <h2>Independent Loan Services</h2>
-  <p>Simple and transparent loan applications</p>
+<div class="logo">ECOCASH LOANS</div>
+<nav><a href="#calculator">CALCULATOR</a></nav>
 </header>
 
-<div class="notice">
-  Independent lending service. Not affiliated with
-  or endorsed by EcoCash or its operators.
+<section class="hero">
+<h1>Welcome to ECOCASH Loan Platform</h1>
+<p>Explore loan options and calculate illustrative monthly repayments.</p>
+<p>Simple. Transparent. Convenient.</p>
+</section>
+
+<main class="container">
+
+<section class="card" id="calculator">
+<h2>Loan Calculator</h2>
+<p>Select your preferred loan amount.</p>
+
+<div class="amount" id="amountDisplay">$500</div>
+
+<input type="range" id="amount" min="100" max="5000" step="50" value="500">
+
+<label><b>Repayment period</b></label>
+<select id="term">
+<option value="6">6 Months</option>
+<option value="12">12 Months</option>
+<option value="18">18 Months</option>
+<option value="24">24 Months</option>
+<option value="36">36 Months</option>
+<option value="48">48 Months</option>
+<option value="60">60 Months</option>
+</select>
+
+<div class="result">
+<p>Illustrative monthly principal repayment</p>
+<strong id="monthly">$83.33</strong>
 </div>
 
-<div class="container">
-  <div class="card">
-    <h1>Loan Calculator</h1>
-    <p>Estimate your monthly loan repayment.</p>
+<p class="info">This is a principal-only estimate, excluding interest and fees. Actual loan terms and eligibility must be confirmed by the lender. This calculator is not a loan offer.</p>
 
-    <label>Loan Amount (USD)</label>
-    <div class="amount" id="amount">$500</div>
-    <input type="range" id="loan"
-      min="100" max="5000" step="50" value="500">
+<a href="#application" class="btn">APPLY NOW</a>
+</section>
 
-    <label>Loan Term</label>
-    <select id="term">
-      <option value="6">6 months</option>
-      <option value="12">12 months</option>
-      <option value="24">24 months</option>
-      <option value="36">36 months</option>
-      <option value="48">48 months</option>
-      <option value="60">60 months</option>
-    </select>
+<section class="card">
+<h2>Platform Features</h2>
+<p>✓ Loan amounts from $100 to $5,000</p>
+<p>✓ Repayment periods from 6 to 60 months</p>
+<p>✓ 0% security deposit</p>
+<p>✓ Transparent loan information</p>
+<p>✓ Mobile-friendly design</p>
+</section>
 
-    <div class="estimate">
-      <p>Illustrative monthly repayment</p>
-      <h2 id="monthly">$45.85</h2>
-      <small>Illustrative APR: 18%. Actual terms
-      depend on lender approval.</small>
-    </div>
+<section class="card" id="application">
+<h2>Loan Application</h2>
+<p class="info">The application portal is under development. No personal or financial information is collected on this demonstration page.</p>
+<p class="info">Applications will only be accepted through a secure, verified process with clear lender identity, eligibility requirements and loan terms.</p>
+</section>
 
-    <button onclick="applyNow()">Apply Now</button>
-  </div>
-</div>
+</main>
 
 <footer>
-  Independent loan operator. No upfront security
-  deposit is charged by this demonstration page.
-  Loan approval is not guaranteed.
+<b>ECOCASH LOAN PLATFORM</b>
+<p>Independent loan platform demonstration.</p>
+<p>Not affiliated with or endorsed by EcoCash.</p>
+<p>0% security deposit. No upfront payment required.</p>
+<p>© 2026 ECOCASH Loan Platform</p>
 </footer>
 
 <script>
-  const loan = document.getElementById("loan");
-  const term = document.getElementById("term");
+const amount=document.getElementById("amount");
+const term=document.getElementById("term");
 
-  function calculate() {
-    const principal = Number(loan.value);
-    const months = Number(term.value);
-    const rate = 0.18 / 12;
+function calculate(){
+const principal=Number(amount.value);
+const months=Number(term.value);
 
-    const payment = principal * rate /
-      (1 - Math.pow(1 + rate, -months));
+document.getElementById("amountDisplay").textContent=
+"$"+principal.toLocaleString("en-US");
 
-    document.getElementById("amount").textContent =
-      "$" + principal.toLocaleString("en-US");
+document.getElementById("monthly").textContent=
+"$"+(principal/months).toFixed(2);
+}
 
-    document.getElementById("monthly").textContent =
-      "$" + payment.toFixed(2);
-  }
-
-  loan.addEventListener("input", calculate);
-  term.addEventListener("change", calculate);
-
-  function applyNow() {
-    alert("Application system is being configured. No application has been submitted.");
-  }
-
-  calculate();
+amount.addEventListener("input",calculate);
+term.addEventListener("change",calculate);
+calculate();
 </script>
 
 </body>
