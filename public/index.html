@@ -151,6 +151,20 @@ const amount=document.getElementById("amount");
 const term=document.getElementById("term");
 
 function calculate(){
+    const principal = Number(amount.value);
+    const months = Number(term.value);
+    const annualRate = 0.05;
+    const monthlyRate = annualRate / 12;
+
+    const monthlyPayment = principal * monthlyRate /
+        (1 - Math.pow(1 + monthlyRate, -months));
+
+    document.getElementById("amountDisplay").textContent =
+        "$" + principal.toLocaleString("en-US");
+
+    document.getElementById("monthly").textContent =
+        "$" + monthlyPayment.toFixed(2);
+}
 const principal=Number(amount.value);
 const months=Number(term.value);
 
