@@ -86,8 +86,11 @@ footer{background:#073c29;color:white;text-align:center;padding:25px;font-size:1
 
   <p class="info">Step 1 of 3 — Loan Details</p>
 
-  <form id="loanForm"
-    onsubmit="event.preventDefault(); document.getElementById('formNotice').hidden=false;">
+  
+<form id="loanForm" onsubmit="event.preventDefault();">
+
+  <div id="step1">
+    <p class="info">Step 1 of 3 – Loan Details</p>
 
     <label>Loan Type</label>
     <select id="loanType" required>
@@ -124,15 +127,46 @@ footer{background:#073c29;color:white;text-align:center;padding:25px;font-size:1
       <option value="Other">Other</option>
     </select>
 
-    <button type="submit" class="btn">
+    <button type="button" class="btn" onclick="nextStep(2)">
       NEXT STEP
     </button>
+  </div>
 
-    <p id="formNotice" class="info" hidden>
-      Demonstration form only. No application has been submitted
-      or loan approved. Secure application processing is not yet connected.
-    </p>
-  </form>
+  <div id="step2" hidden>
+    <p class="info">Step 2 of 3 – Review Details</p>
+
+    <p>Loan Type: <strong id="reviewType"></strong></p>
+    <p>Loan Amount: <strong id="reviewAmount"></strong></p>
+    <p>Loan Term: <strong id="reviewTerm"></strong></p>
+    <p>Purpose: <strong id="reviewPurpose"></strong></p>
+
+    <button type="button" class="btn" onclick="nextStep(1)">
+      BACK
+    </button>
+
+    <button type="button" class="btn" onclick="nextStep(3)">
+      CONTINUE
+    </button>
+  </div>
+
+  <div id="step3" hidden>
+    <p class="info">Step 3 of 3 – Confirmation</p>
+
+    <h3>Review Complete!</h3>
+    <p>This is a demonstration only.</p>
+
+    <button type="button" class="btn" onclick="finishDemo()">
+      FINISH
+    </button>
+  </div>
+
+  <p id="formNotice" class="info" hidden>
+    Demonstration completed. No application was submitted,
+    stored or approved.
+  </p>
+
+</form>
+
 </section>
 
 
