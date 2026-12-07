@@ -180,30 +180,80 @@ footer{background:#073c29;color:white;text-align:center;padding:25px;font-size:1
 <p>© 2026 ECOCASH Loan Platform</p>
 </footer>
 
+
 <script>
 const amount = document.getElementById("amount");
 const term = document.getElementById("term");
 
 function calculate() {
-    const principal = Number(amount.value);
-    const months = Number(term.value);
-    const annualRate = 0.05;
-    const monthlyRate = annualRate / 12;
+  const principal = Number(amount.value);
+  const months = Number(term.value);
 
-    const monthlyPayment = principal * monthlyRate /
-        (1 - Math.pow(1 + monthlyRate, -months));
+  if (principal <= 0 || months <= 0) {
+    document.getElementById("monthly").textContent = "$0.00";
+    return;
+  }
 
-    document.getElementById("amountDisplay").textContent =
-        "$" + principal.toLocaleString("en-US");
+  const annualRate = 0.05;
+  const monthlyRate = annualRate / 12;
 
-    document.getElementById("monthly").textContent =
-        "$" + monthlyPayment.toFixed(2);
+  const monthlyPayment =
+    principal * monthlyRate /
+    (1 - Math.pow(1 + monthlyRate, -months));
+
+  document.getElementById("amountDisplay").textContent =
+    "$" + principal.toLocaleString("en-US");
+
+  document.getElementById("monthly").textContent =
+    "$" + monthlyPayment.toFixed(2);
 }
 
 amount.addEventListener("input", calculate);
 term.addEventListener("change", calculate);
 calculate();
+
+function nextStep(step) {
+  if (step === 2) {
+    const form = document.getElementById("loanForm");
+
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    document.getElementById("reviewType").textContent =
+      document.getElementById("loanType").value;
+
+    document.getElementById("reviewAmount").textContent =
+      "$" + Number(
+        document.getElementById("loanAmount").value
+      ).toLocaleString("en-US");
+
+    document.getElementById("reviewTerm").textContent =
+      document.getElementById("loanTerm").value + " Months";
+
+    document.getElementById("reviewPurpose").textContent =
+      document.getElementById("loanPurpose").value;
+  }
+
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById("step" + i).hidden = (i !== step);
+  }
+
+  document.getElementById("step" + step).scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function finishDemo() {
+  const notice = document.getElementById("formNotice");
+
+  notice.hidden = false;
+  notice.textContent =
+    "Demonstration completed. No application was submitted, stored or approved.";
+}
 </script>
+
 
 
 </body>
