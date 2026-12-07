@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Services</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7f6;
+  color: #25352d;
+}
+
+header {
+  background: #008344;
+  color: white;
+  padding: 22px 18px;
+}
+
+.top {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav {
+  background: #006b38;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 13px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.hero {
+  background: linear-gradient(120deg,#008344,#00a85a);
+  color: white;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
+}
+
+main {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.heading h2 {
+  color: #008344;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #0000000c;
+  border-bottom: 3px solid #008344;
+}
+
+.card h3 {
+  color: #008344;
+}
+
+.card p {
+  line-height: 1.7;
+  color: #65716b;
+}
+
+.about {
+  background: white;
+  margin-top: 35px;
+  padding: 30px;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+
+footer {
+  background: #075b36;
+  color: white;
+  padding: 25px;
+  text-align: center;
+  margin-top: 45px;
+}
+
+@media(max-width:600px) {
+  .hero h1 { font-size: 27px; }
+  nav a { margin: 0 6px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">LOAN SERVICES</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#services">SERVICES</a>
+  <a href="#about">ABOUT US</a>
+  <a href="#safety">SAFETY</a>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Welcome to Loan Services</h1>
+  <p>
+    Explore financial services, understand your borrowing
+    options and make informed financial decisions.
+  </p>
+</section>
+
+<main>
+
+  <div class="heading" id="services">
+    <h2>Our Services</h2>
+    <p>Explore our financial information resources.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Loan Information</h3>
+      <p>
+        Learn about loan types, eligibility requirements
+        and borrowing terms.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Repayment Planning</h3>
+      <p>
+        Understand repayment schedules, interest rates
+        and responsible budgeting.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Financial Guidance</h3>
+      <p>
+        Explore useful information to help you make
+        informed financial decisions.
+      </p>
+    </div>
+
+  </div>
+
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+      We aim to make financial information easier to
+      understand through clear guidance and accessible
+      educational resources.
+    </p>
+  </section>
+
+  <section class="about" id="safety">
+    <h2>Financial Safety</h2>
+    <p>
+      Protect your personal information. Always verify
+      financial service providers and carefully review
+      all terms before making financial commitments.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Loan Services | Financial Information Portal</p>
+  <p>© 2026 All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
