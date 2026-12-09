@@ -1,215 +1,91 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loan Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent Loan Services</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f7f6;
-  color: #25352d;
-}
-
-header {
-  background: #008344;
-  color: white;
-  padding: 22px 18px;
-}
-
-.top {
-  max-width: 1100px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-}
-
-nav {
-  background: #006b38;
-  padding: 15px;
-  text-align: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 13px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.hero {
-  background: linear-gradient(120deg,#008344,#00a85a);
-  color: white;
-  padding: 65px 20px;
-  text-align: center;
-}
-
-.hero h1 {
-  font-size: 34px;
-  margin-bottom: 15px;
-}
-
-.hero p {
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 650px;
-  margin: auto;
-}
-
-main {
-  max-width: 1050px;
-  margin: 35px auto;
-  padding: 0 18px;
-}
-
-.heading {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.heading h2 {
-  color: #008344;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px #0000000c;
-  border-bottom: 3px solid #008344;
-}
-
-.card h3 {
-  color: #008344;
-}
-
-.card p {
-  line-height: 1.7;
-  color: #65716b;
-}
-
-.about {
-  background: white;
-  margin-top: 35px;
-  padding: 30px;
-  border-radius: 12px;
-  line-height: 1.8;
-}
-
-footer {
-  background: #075b36;
-  color: white;
-  padding: 25px;
-  text-align: center;
-  margin-top: 45px;
-}
-
-@media(max-width:600px) {
-  .hero h1 { font-size: 27px; }
-  nav a { margin: 0 6px; }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8f5;color:#26372e}
+header{background:#008344;color:white;padding:20px}
+.top{max-width:900px;margin:auto;font-size:23px;font-weight:bold}
+nav{background:#006b38;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:13px}
+.hero{background:linear-gradient(120deg,#008344,#00a85a);color:white;text-align:center;padding:48px 18px}
+.hero h1{font-size:29px}
+.hero p{line-height:1.6}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0001;margin-bottom:20px}
+h2{color:#008344}
+label{display:block;margin:18px 0 8px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #ccd7cf;border-radius:7px;font-size:16px}
+input[type=range]{padding:0;accent-color:#008344}
+.amount{font-size:29px;font-weight:bold;color:#008344}
+.result{background:#e9f6ed;padding:17px;border-radius:9px;margin-top:20px}
+button{background:#008344;color:white;border:0;padding:15px;width:100%;border-radius:8px;font-size:17px;font-weight:bold;margin-top:20px}
+.note{font-size:12px;color:#68756c;line-height:1.6}
+footer{text-align:center;background:#075b36;color:white;padding:22px;font-size:13px}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="top">
-    <div class="logo">LOAN SERVICES</div>
-  </div>
-</header>
-
+<header><div class="top">INDEPENDENT LOAN SERVICES</div></header>
 <nav>
-  <a href="#home">HOME</a>
-  <a href="#services">SERVICES</a>
-  <a href="#about">ABOUT US</a>
-  <a href="#safety">SAFETY</a>
+<a href="#home">HOME</a>
+<a href="#calculator">LOAN CALCULATOR</a>
+<a href="#about">ABOUT</a>
 </nav>
-
 <section class="hero" id="home">
-  <h1>Welcome to Loan Services</h1>
-  <p>
-    Explore financial services, understand your borrowing
-    options and make informed financial decisions.
-  </p>
+<h1>Welcome to Our Loan Services</h1>
+<p>Explore borrowing options and estimate your monthly repayments before applying.</p>
 </section>
-
 <main>
-
-  <div class="heading" id="services">
-    <h2>Our Services</h2>
-    <p>Explore our financial information resources.</p>
-  </div>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>Loan Information</h3>
-      <p>
-        Learn about loan types, eligibility requirements
-        and borrowing terms.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Repayment Planning</h3>
-      <p>
-        Understand repayment schedules, interest rates
-        and responsible budgeting.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Financial Guidance</h3>
-      <p>
-        Explore useful information to help you make
-        informed financial decisions.
-      </p>
-    </div>
-
-  </div>
-
-  <section class="about" id="about">
-    <h2>About Us</h2>
-    <p>
-      We aim to make financial information easier to
-      understand through clear guidance and accessible
-      educational resources.
-    </p>
-  </section>
-
-  <section class="about" id="safety">
-    <h2>Financial Safety</h2>
-    <p>
-      Protect your personal information. Always verify
-      financial service providers and carefully review
-      all terms before making financial commitments.
-    </p>
-  </section>
-
+<section class="card" id="calculator">
+<h2>Loan Calculator</h2>
+<label>Loan Amount (USD)</label>
+<div class="amount" id="amountDisplay">$1,000</div>
+<input id="amount" type="range" min="100" max="5000" step="50" value="1000">
+<label>Loan Term</label>
+<select id="term">
+<option value="6">6 Months</option>
+<option value="12">12 Months</option>
+<option value="24" selected>24 Months</option>
+<option value="36">36 Months</option>
+<option value="48">48 Months</option>
+<option value="60">60 Months</option>
+</select>
+<div class="result">
+<strong>Estimated monthly repayment</strong>
+<div class="amount" id="repayment">$41.67</div>
+<p class="note">Illustrative estimate using 0% interest. Actual terms and eligibility must be confirmed by the independent loan operator.</p>
+</div>
+<button onclick="location.href='application.html'">APPLY NOW</button>
+</section>
+<section class="card" id="about">
+<h2>About Our Service</h2>
+<p>We provide an independent loan application service. All applications are subject to verification and an actual lending decision.</p>
+<h3>Financial Safety</h3>
+<p class="note">Never share your wallet PIN, password or SMS authentication code. No upfront security deposit is required through this website.</p>
+</section>
 </main>
-
 <footer>
-  <p>Loan Services | Financial Information Portal</p>
-  <p>© 2026 All Rights Reserved</p>
+<p>Independent Loan Services</p>
+<p>Not affiliated with or endorsed by EcoCash.</p>
+<p>© 2026 All Rights Reserved</p>
 </footer>
-
+<script>
+const amount=document.getElementById('amount');
+const term=document.getElementById('term');
+function calculate(){
+const value=Number(amount.value);
+const months=Number(term.value);
+document.getElementById('amountDisplay').textContent='$'+value.toLocaleString('en-US');
+document.getElementById('repayment').textContent='$'+(value/months).toFixed(2);
+}
+amount.addEventListener('input',calculate);
+term.addEventListener('change',calculate);
+calculate();
+</script>
 </body>
 </html>
